@@ -1,4 +1,4 @@
-// marcas.js: los marcadores de tiempo de tt (app.tt/1.web/index.htm): id del video -> segundos
+// marcas.js: los marcadores de tiempo de tt (app.tt/run.htm): id del video -> segundos
 //
 // A MANO: pon aquí los tuyos, "ID": [segundos, ...], separados por comas (ejemplo: "AC000": [1.5, 3.25],). Se suman a
 // los de tp y nadie los borra: EXPORT de tp y la publicación solo reescriben la parte de abajo (DE TP)
