@@ -5,7 +5,7 @@
 var MARCAS_MANUAL = {
 };
 
-// ── DE TP (no editar: lo reescriben EXPORT de tp, POST /proyect de app.tp/datos.py, y cmd.publicar/run.sh al publicar; de app.tp/proyect.json)
+// ── DE TP (no editar: lo reescriben EXPORT de tp, POST /proyect de app.tp/datos.py, y SC/publicar/run.sh al publicar; de app.tp/proyect.json)
 var MARCAS = {
   "MJ012": [0.44, 1.04, 1.55, 2.17, 3.03],
   "MJ010": [0.15, 1.84, 2.48, 2.87, 4.05, 4.57, 5.17],
