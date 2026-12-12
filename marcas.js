@@ -1,11 +1,11 @@
-// marcas.js: los marcadores de tiempo de tt (app.tt/run.htm): id del video -> segundos
+// marcas.js: los marcadores de tiempo de tt (app.tt/index.htm): id del video -> segundos
 //
 // A MANO: pon aquí los tuyos, "ID": [segundos, ...], separados por comas (ejemplo: "AC000": [1.5, 3.25],). Se suman a
 // los de tp y nadie los borra: EXPORT de tp y la publicación solo reescriben la parte de abajo (DE TP)
 var MARCAS_MANUAL = {
 };
 
-// ── DE TP (no editar: lo reescriben EXPORT de tp, POST /proyect de app.tp/datos.py, y SC/publicar/run.sh al publicar; de app.tp/proyect.json)
+// ── DE TP (no editar: lo reescriben EXPORT de tp, POST /proyect de app.tp/datos.py, y SIS/publicar/run.sh al publicar; de app.tp/proyect.json)
 var MARCAS = {
   "MJ012": [0.44, 1.04, 1.55, 2.17, 3.03],
   "MJ010": [0.15, 1.84, 2.48, 2.87, 4.05, 4.57, 5.17],
