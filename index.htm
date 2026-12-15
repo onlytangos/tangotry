@@ -1,63 +1,63 @@
 <!DOCTYPE html>
 <html>
 <head>
-<!-- favicon en svg (2026-11-27, el usuario: "favicon con svg", "para todas las app y con todas las paginas que abren desde panal") --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffd500'/><text x='8' y='13' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23000'>T</text></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffd500'/><text x='8' y='13' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23000'>T</text></svg>">
 <meta charset="UTF-8">
 <title>TT</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 :root {
-  --fuenteX: 20px;   /* movil */
-  --fuenteG: 18px;   /* fuente var(--fuenteG) */
-  --fuenteP: 14px;   /* fuente var(--fuenteP) */
-  --colorP: #FFDD00; /* color principal var(--colorP) */
-  --bg: #111;        /* bg principal var(--bg) */
-  --bg2: #222;       /* bg second var(--bg2) */
-  --bg3: #333;       /* bg second var(--bg3) */
+  --fuenteX: 20px;
+  --fuenteG: 18px;
+  --fuenteP: 14px;
+  --colorP: #FFDD00;
+  --bg: #111;
+  --bg2: #222;
+  --bg3: #333;
 }
 
 #contenedor-botones {
   font-size:var(--fuenteG) !important;
   display: flex;
   align-items: stretch;
-  gap: 6px;                     /* espacio entre botones */
+  gap: 6px;
   flex-shrink: 0;
   width: 100%;
 }
-/* ocultar checkbox real */
+
 input.toggle {
   display: none !important;
 }
-/* botón moderno */
+
 input.toggle + label {
-  display: inline-flex !important;       /* fuerza display */
+  display: inline-flex !important;
   justify-content: center;
   align-items: center;
-  flex: 1;                /* los 4 se reparten todo el ancho */
+  flex: 1;
   width: auto !important;
   height: 44px;
   border-radius: 12px;
-  background-color: #a9234f !important; /* inicial */
+  background-color: #a9234f !important;
   color: var(--colorP);
   cursor: pointer;
   position: relative;
   transition: background-color .2s;
 }
-/* hover apagado */
+
 input.toggle + label:hover {
   color: white;
   background-color: #df4b46 !important;
 }
-/* hover activado */
+
 input.toggle:checked + label:hover {
-   color: white; 
+   color: white;
   background-color: #25a143 !important;
 }
-/* estado ON */
+
 input.toggle:checked + label {
-  background-color: #385735 !important; /* activado */
+  background-color: #385735 !important;
 }
-/* bucle, al revés que los demás: CONTINUE (activado) en rojo, LOOP en verde */
+
 #bucle + label {
   background-color: #385735 !important;
 }
@@ -70,7 +70,7 @@ input.toggle:checked + label {
 #bucle:checked + label:hover {
   background-color: #df4b46 !important;
 }
-/* textos dentro del botón */
+
 input.toggle + label span {
   position: absolute;
   inset: 0;
@@ -90,7 +90,7 @@ input.toggle:checked + label .off {
 }
 
 body{
-  font-size: 18px; /* por defecto del navegador 16px + 2 */
+  font-size: 18px;
 }
 *{
    font-family: "Courier New", monospace;
@@ -133,50 +133,49 @@ html, body {
   display:flex;
   width: 100%;
   height: 100vh;
-  height: 100dvh;  /* sobreescribe si el navegador lo soporta */
+  height: 100dvh;
   overflow: hidden;
-  min-width: 320px;    /* añadir esto */  
+  min-width: 320px;
 }
 #cont1{
 	width: 350px;
-	padding-top: 0;   /* TangoTry, arriba del todo */
-	display: flex;    /* arriba los controles; abajo, fijas, las cajas de #abajo */
+	padding-top: 0;
+	display: flex;
 	flex-direction: column;
 	overflow: hidden;
 }
 #controles{
 	padding-top: 0;
-	height: auto;     /* era 580px fijo */
+	height: auto;
 	flex: 1 1 auto;
 	min-height: 0;
-	overflow-x: hidden;    /* sin scroll horizontal */
-	overflow-y: auto;      /* en PC, si no cabe en la pantalla, se mueve con la rueda o el dedo (no se corta)... */
-	scrollbar-width: none; /* ...pero sin barra de scroll (Firefox) */
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-width: none;
 }
 #controles::-webkit-scrollbar{
-	display: none;         /* sin barra de scroll (Chrome, Safari) */
+	display: none;
 }
 #abajo{
 	flex: none;
 }
 #cont2{
-	flex: 1; /* ajuste responsive al resto del ancho disponible */
+	flex: 1;
 	position: relative;
   margin-top: 2px;
   display: flex;
   flex-direction: column;
 }
-/* barra del slider: misma altura que #contenedor-botones */
+
 #barra-slider{
   height: 36px;
   flex-shrink: 0;
-  background-color: var(--bg2);   /* casi negro */
+  background-color: var(--bg2);
   display: flex;
   justify-content: center;
   align-items: center;
 }
-/* el slider, arriba de la barra: abajo, la franja de 10 px de los marcadores, sin que el botón llegue a ella (el usuario:
-   «cursor circulo a cuadrado, que no quede tampoco por la linea de marcadores»); antes, de 32 px en el centro */
+
 #posicion{
   width: 100%;
   height: 24px;
@@ -185,31 +184,29 @@ html, body {
   margin-top: 1px;
   accent-color: var(--colorP);
   cursor: pointer;
-  touch-action: none; /* arrastrar con el dedo no desplaza la página */
+  touch-action: none;
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
 }
-/* los marcadores del video (de marcas.js: los de tp y los puestos a mano): triángulos naranjas
-   abajo de la barra del slider, en su punto del tramo; al pulsarlos, el video va a ese punto */
+
 #barra-slider{ position: relative; }
-/* una franja de 10 px abajo de la barra, no la barra entera: encima de todo el slider (inset: 0), Chrome y Brave dejaban
-   de pintar el slider (el usuario: «no aperece el cursor del video ??») */
+
 #marcas{ position: absolute; left: 0; right: 0; bottom: 0; height: 10px; pointer-events: none; }
 .marca{ position: absolute; bottom: 0; width: 14px; height: 10px; margin-left: -7px; clip-path: polygon(50% 0, 100% 100%, 0 100%);
   background: #E8A33D; pointer-events: auto; cursor: pointer; }
 .marca:hover{ background: #FFDD00; }
-/* slider: barra con las puntas redondas y botón redondo (Chrome/Safari y Firefox) */
+
 #posicion::-webkit-slider-runnable-track{
   height: 8px;
   border-radius: 4px;
-  background: #555;   /* se distingue del fondo gris oscuro */
+  background: #555;
 }
-#posicion::-webkit-slider-thumb{   /* cuadrado (antes, un círculo de 26 px) */
+#posicion::-webkit-slider-thumb{
   -webkit-appearance: none;
   width: 20px;
   height: 20px;
-  margin-top: -6px;   /* centrado en la barra: (8 - 20) / 2 */
+  margin-top: -6px;
   border: none;
   border-radius: 2px;
   background: var(--colorP);
@@ -217,7 +214,7 @@ html, body {
 #posicion::-moz-range-track{
   height: 8px;
   border-radius: 4px;
-  background: #555;   /* se distingue del fondo gris oscuro */
+  background: #555;
 }
 #posicion::-moz-range-progress{
   height: 8px;
@@ -239,13 +236,12 @@ html, body {
 }
 #datosvideo{
   color: white;
-  font-size: var(--fuenteG); /* como el resto del texto (los selectores) */
+  font-size: var(--fuenteG);
   line-height: 1.25;
-  height: calc(5 * 1.25em + 6px); /* siempre 5 líneas (el usuario: «datosvideo a 5 lineas fijas»; + el padding 2+2 y el borde 1+1) */
+  height: calc(5 * 1.25em + 6px);
   overflow: hidden;
 }
-/* las 4 líneas de datosvideo (carga): cada una en una sola línea; lo que no cabe se corta con "…" (entero,
-   en el title: al pasar el ratón); vacía, ocupa su línea igual */
+
 #datosvideo .dvlinea{
   display: block;
   height: 1.25em;
@@ -261,7 +257,7 @@ html, body {
 	height: 26px;
 }
 #imprimir{
-	margin-top: 6px;  /* separado de los enlaces */
+	margin-top: 6px;
 	cursor:pointer;
 }
 #pie{
@@ -270,12 +266,12 @@ html, body {
   text-align: center;
 }
 #leyenda{
-	font-size:var(--fuenteP); 
-	width:332px;   /* como #imprimir */
+	font-size:var(--fuenteP);
+	width:332px;
 	margin:auto;
 	height:70px;
 	padding: 10px 10px 10px 30px;
-	background-color: var(--bg2);  
+	background-color: var(--bg2);
 }
 #S4,#S3,#S2,#S1,#S0{
 	width:242px;
@@ -289,14 +285,14 @@ html, body {
 #busqueda{
   width: 334px;
   font-size: var(--fuenteG);
-  padding: 4px 26px 4px 28px; /* sitio para la lupa (izquierda) y la cruz (derecha) */
+  padding: 4px 26px 4px 28px;
   border: 1px solid var(--bg3);
   outline: none;
   color: var(--colorP);
   background-color: var(--bg3);
   box-sizing: border-box;
 }
-/* la cruz que borra la búsqueda: se ve cuando hay algo escrito (buscar) */
+
 #busqueda-clear{
   position: absolute;
   right: 4px;
@@ -316,10 +312,10 @@ html, body {
   font-weight: bold;
   text-align: center;
   line-height: 1;
-  padding: 6px 0;     /* el mismo blanco encima y debajo */
+  padding: 6px 0;
 }
 #titulo a{
-  font-size: var(--fuenteP); /* by KoKoTango, más pequeño */
+  font-size: var(--fuenteP);
   font-weight: normal;
 }
 #titulo a:hover{
@@ -331,7 +327,7 @@ html, body {
   top: 50%;
   transform: translateY(-50%);
   display: flex;
-  pointer-events: none; /* el clic llega al buscador */
+  pointer-events: none;
   color: #888;
 }
 #S5,#S5>option{
@@ -349,25 +345,19 @@ html, body {
   width: 100%;
   height: 100%;
   flex: 1;
-  min-height: 0; /* el video, arriba: ocupa el resto sobre el slider y los botones */
+  min-height: 0;
 }
 
-/* barra para volver del video a los selectores: solo en el móvil */
 .barra-movil{
   display: none;
 }
 
-/* en un móvil (esMovil(): la clase movil en <html>), sin el selector position, aunque la pantalla sea ancha
-   (en horizontal, o con "versión de escritorio") */
 html.movil #D3 {
   display: none !important;
 }
 
-/* ===== RESPONSIVE MÓVIL ===== */
 @media (max-width: 600px) {
 
-  /* cada panel, una pantalla: el 1 (selectores) y, con scroll, el 2 (player); el scroll se para
-     en cada uno */
   html {
     scroll-snap-type: y mandatory;
   }
@@ -405,14 +395,13 @@ html.movil #D3 {
     text-overflow: ellipsis;
   }
 
-  /* botones del video un 10% más pequeños, el slider un 10% mayor */
   input.toggle + label {
     height: 40px;
   }
 
   #contenedor-botones {
     font-size: 16px !important;
-    padding: 0;   /* sin los 2px de los div: el margen, solo el gap */
+    padding: 0;
   }
 
   #barra-slider {
@@ -434,10 +423,10 @@ html.movil #D3 {
     width: 100%;
     flex: none;
     height: 100vh;
-    height: 100dvh;   /* el player (video, slider y botones): una pantalla entera */
+    height: 100dvh;
     scroll-snap-align: start;
     margin-top: 0;
-    gap: 6px;   /* barra, video, slider y botones: el mismo margen que entre los botones */
+    gap: 6px;
   }
 
   #player2 {
@@ -456,10 +445,10 @@ html.movil #D3 {
   }
 
   label:not(.toggle-btn) {
-    width: 100px !important;   /* "position" entero */
+    width: 100px !important;
     white-space: nowrap;
     flex-shrink: 0;
-    font-size: var(--fuenteX);   /* la de los selectores */
+    font-size: var(--fuenteX);
   }
 
   #S4,#S3,#S2,#S1,#S0 {
@@ -475,7 +464,7 @@ html.movil #D3 {
   font-size: calc(var(--fuenteX) + 2px);
 }
 
-  #D3, #D4 {   /* sin los selectores position y state */
+  #D3, #D4 {
     display: none !important;
   }
 
@@ -488,29 +477,17 @@ html.movil #D3 {
 
 <script src='datos.js'></script>
 
-<script>
-// las parejas de datos.js (listaParejas), como Map: código → nombre
-var parejasMapa = new Map(Object.entries(listaParejas));
-// el nombre de una pareja: en listaParejas, completo ("manuela.rossi y juan.maliza": nombre.apellido, primero
-// la mujer); en el selector, solo los nombres de pila (pila: "manuela y juan"); en datosvideo, entero, con
-// espacios (completo: "manuela rossi y juan maliza")
+<script>var parejasMapa = new Map(Object.entries(listaParejas));
+
 const pila = s => String(s ?? '').split(/\s+/).map(w => w.split('.')[0]).join(' ');
 const completo = s => String(s ?? '').replace(/\./g, ' ');
-// state y group: en videos solo el código (#x); en el selector, en datosvideo y en la búsqueda, #x-texto con
-// el texto de listaEstados / listaGrupos (state #0 → "#0-ready", group #0 → "#0-easy"). Un código sin texto
-// sale tal cual
+
 const textoCodigo = (c, lista) => { const m = /^#(\d+)$/.exec(String(c ?? '')); return m && lista[m[1]] !== undefined ? c + '-' + lista[m[1]] : String(c ?? ''); };
 const textoEstado = c => textoCodigo(c, listaEstados);
 const textoGrupo = c => textoCodigo(c, listaGrupos);
-// los códigos de una lista: ["easy","hard"] → ["#0","#1"]
+
 const codigos = lista => lista.map((t, i) => '#' + i);
 
-// ¿es un móvil (o una tablet)? Mira el aparato, no el ancho de la ventana (el diseño de móvil, el @media
-// max-width 600px, sí lo mira): un móvil en horizontal o con "versión de escritorio" también es móvil.
-//  - navigator.userAgentData.mobile (Chrome y Edge en Android)
-//  - el userAgent: Android, iPhone, iPad, iPod, Mobile...
-//  - un iPad con iPadOS 13 o más, que dice ser un Mac pero tiene pantalla táctil
-//  - si no, una pantalla táctil sin ratón: puntero grueso y sin hover
 function esMovil(){
   const ua = navigator.userAgent || '';
   if (navigator.userAgentData && navigator.userAgentData.mobile) return true;
@@ -518,62 +495,50 @@ function esMovil(){
   if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return true;
   return window.matchMedia('(pointer: coarse) and (hover: none)').matches;
 }
-// en un móvil, la clase movil en <html> (ya aquí, antes de pintar): el CSS html.movil quita lo que no va
+
 if (esMovil()) document.documentElement.classList.add('movil');
 </script>
 
-<script>
-// GLOBALES
-// las columnas de cada registro de videos (datos.js)
-const colId=0, colt1=1, colt2=2, colAutor=3, colEstado=4, colTema=5, colPosicion=6, colGrupo=7, colUrl=8;
-// colAutor no está en datos.js: es el código de la pareja, las 2 primeras letras del id (AC000 → AC); se mete aquí
+<script>const colId=0, colt1=1, colt2=2, colAutor=3, colEstado=4, colTema=5, colPosicion=6, colGrupo=7, colUrl=8;
+
 videos.forEach(v=>v.splice(colAutor,0,v[colId].slice(0,2)));
-const selVideo=5;   // el selector con la lista de clips (S5); S0..S4, los filtros
+const selVideo=5;
 const nSel=['couple','subject','group','position','state','clips'];
-let datos=[];       // las opciones de cada filtro: [parejas, tema, grupos, figuras, estados]
-let textoBusqueda=[];  // por video, todo su texto en minúsculas, para buscar: se prepara una vez (inicio)
-let section={start:0, end:0};  // el tramo del clip cargado, en segundos
-let videoCargado;   // el índice en videos del que está cargado (carga)
-let video, bucle, slider;      // el <video>, el botón LOOP y el slider (inicio)
-const estrecha=window.matchMedia('(max-width: 600px)');  // pantalla estrecha: el diseño de móvil, como el @media
+let datos=[];
+let textoBusqueda=[];
+let section={start:0, end:0};
+let videoCargado;
+let video, bucle, slider;
+const estrecha=window.matchMedia('(max-width: 600px)');
 const $=id=>document.getElementById(id);
 
-// los 5 filtros (S0..S4): la columna de videos que miran y cuándo casa la de un video con la opción elegida
-// (casa(op) prepara la opción una vez y da la prueba para la celda de cada video). Los usan el filtro
-// (cambio0) y el recuento ▹ de cada opción (creaSelector): siempre la misma regla
 const FILTROS=[
-  {col:colAutor,    casa:op=>{ const k=op.split(' ')[0]; return c=>c===k; }},              // couple: el código (AC), delante del nombre
-  {col:colTema,     casa:op=>{ const e=sinLetra(op); return c=>tieneEtiqueta(c,e); }},     // subject: la etiqueta entera (cambio no es cambioFrente), sin su letra de figura
-  {col:colGrupo,    casa:op=>c=>c===op},                                                   // group: el código (#0)
-  {col:colPosicion, casa:op=>c=>c.includes(op)},                                           // position: dentro de la cadena (a24 está en *a24-b13)
-  {col:colEstado,   casa:op=>c=>c===op},                                                   // state: el código (#3)
+  {col:colAutor,    casa:op=>{ const k=op.split(' ')[0]; return c=>c===k; }},
+  {col:colTema,     casa:op=>{ const e=sinLetra(op); return c=>tieneEtiqueta(c,e); }},
+  {col:colGrupo,    casa:op=>c=>c===op},
+  {col:colPosicion, casa:op=>c=>c.includes(op)},
+  {col:colEstado,   casa:op=>c=>c===op},
 ];
 
-// una etiqueta de etiquetas sin su letra de figura (el usuario, 2026-11-14: «busca cada una en etiquetas y añade su letra L al
-// final de la etiqueta como (L)»: sacada(S), gancho(G)...): en los videos va sin ella (subject: barrida.sacada)
 const sinLetra=e=>e.replace(/\([A-Z]\)$/,'');
-// ¿está la etiqueta e entera en c ("barrida.sacada": sacada sí, saca no)? Sin trocear c: va en un bucle por video
+
 function tieneEtiqueta(c,e){
   for (let i=c.indexOf(e); i>=0; i=c.indexOf(e,i+1))
     if ((i==0 || c[i-1]=='.') && (i+e.length==c.length || c[i+e.length]=='.')) return true;
   return false;
 }
 
-// group y state: todos los códigos de su lista (aunque ningún video lo tenga aún: sale con ▹0) y los que
-// haya en videos
 const valoresCodigo=(lista,col)=>[...new Set([...codigos(lista), ...videos.map(v=>v[col])])].filter(x=>x!=='').sort();
 
-// las opciones de cada filtro (datos) y el texto de búsqueda de cada video (textoBusqueda)
 function madeDatos(){
-  const parejas=[...parejasMapa].map(([k,v])=>k+' '+pila(v)).sort();   // el selector, solo los nombres de pila
+  const parejas=[...parejasMapa].map(([k,v])=>k+' '+pila(v)).sort();
   const tema=[...etiquetas].sort();
-  const figuras=[...new Set(videos.flatMap(v=>v[colPosicion].split('-').map(x=>x.trim()).filter(x=>x)))].sort();  // posiciones
+  const figuras=[...new Set(videos.flatMap(v=>v[colPosicion].split('-').map(x=>x.trim()).filter(x=>x)))].sort();
   datos=[parejas, tema, valoresCodigo(listaGrupos,colGrupo), figuras, valoresCodigo(listaEstados,colEstado)];
-  // buscar: en cualquier campo del video, en el nombre completo de la pareja y en el texto de state y group
+
   textoBusqueda=videos.map(v=>(v.join(' ')+' '+(parejasMapa.get(v[colAutor])||'')+' '+textoEstado(v[colEstado])+' '+textoGrupo(v[colGrupo])).toLowerCase());
 }
 
-// las opciones del filtro i (S0..S4): *todos* y cada valor con cuántos videos casan (▹); group y state, #x-texto
 function creaSelector(i){
   const f=FILTROS[i];
   const nombre=i==2 ? textoGrupo : i==4 ? textoEstado : x=>x;
@@ -583,75 +548,60 @@ function creaSelector(i){
   $('L'+i).innerHTML=nSel[i];
 }
 
-// la lista de clips (S5) con estos videos (índices en videos): "id subject"; el value, el índice + 1
 function pintaClips(indices){
   $('S'+selVideo).innerHTML=indices.map(j=>'<option value="'+(j+1)+'">'+videos[j][colId]+' '+videos[j][colTema]+'</option>').join('');
 }
 
-// los 5 filtros a *todos*
 function filtrosATodos(){
   for (let i=0;i<5;i++) $('S'+i).selectedIndex=0;
 }
 
-// la búsqueda, vacía y sin la cruz
 function limpiaBusqueda(){
   $('busqueda').value='';
   $('busqueda-clear').style.display='none';
 }
 
-/* EVENTOS */
-// la lista de clips (S5) según los filtros: los videos que casan con todos los elegidos (*todos*: cualquiera)
 function cambio0(){
   $('salidaimprimir').innerHTML='';
-  const activos=[];   // los filtros con una opción elegida: su columna y su prueba
+  const activos=[];
   FILTROS.forEach((f,i)=>{ const k=$('S'+i).selectedIndex; if (k>0) activos.push({col:f.col, es:f.casa(datos[i][k-1])}); });
   const lista=[];
   videos.forEach((v,j)=>{ if (activos.every(f=>f.es(v[f.col]))) lista.push(j); });
   pintaClips(lista);
 }
 
-// la búsqueda: los clips con todas las palabras escritas (en textoBusqueda); los filtros, a *todos*
 function buscar(){
   const palabras=$('busqueda').value.trim().toLowerCase().split(/\s+/).filter(p=>p);
   filtrosATodos();
-  if (!palabras.length){ cambio0(); return; }   // sin búsqueda: la lista entera
+  if (!palabras.length){ cambio0(); return; }
   const lista=[];
   textoBusqueda.forEach((t,j)=>{ if (palabras.every(p=>t.includes(p))) lista.push(j); });
   pintaClips(lista);
 }
 
-// cambio de video por selector: change, o click en una opción (también en la ya elegida, que no da change)
 function cambio(e){
-  if (e.type=='click' && e.target.tagName!='OPTION') return; // el clic que abre la lista (iOS)
+  if (e.type=='click' && e.target.tagName!='OPTION') return;
   if (this.value==='') return;
   if (this.value-1!=videoCargado) carga(this.value-1);
-  if (estrecha.matches) $('cont2').scrollIntoView({behavior:'smooth'});  // en el móvil, a la pantalla del video
+  if (estrecha.matches) $('cont2').scrollIntoView({behavior:'smooth'});
 }
 
 function cambioVoz(){ video.muted=!$('voz').checked; }
 function cambioPausa(){ if ($('pausa').checked) video.pause(); else video.play(); }
 function cambioVelo(){ video.playbackRate=$('velo').checked ? 0.25 : 1; }
 
-// "click to print": copia al portapapeles las rutas de los clips de la lista (S5), ordenadas
 function evtImprimir(){
   const rutas=[...$('S'+selVideo).options].map(o=>videos[o.value-1][colUrl]).sort();
   $('salidaimprimir').innerHTML='copiado portapapeles '+rutas.length+'<br/>';
   navigator.clipboard.writeText(rutas.join('\n'));
 }
 
-// carga el video b (índice en videos): su panel de datos, los botones como al empezar y el video
 function carga(b){
   videoCargado=b;
   const v=videos[b];
   const fichero=v[colUrl].split('/').pop();
   const pareja=completo(parejasMapa.get(v[colAutor]));
-  // 5 líneas fijas (la caja no cambia de alto): los dos de la pareja, uno en cada línea, sin la y (el usuario: «rompe la
-  // linea por el y , o mejor quita el y»; uno solo, la segunda en blanco) / group state / fichero / posiciones, sin los nombres
-  // delante, sin el id ni el subject, que ya están en la línea elegida de la lista (el usuario, 2026-11-14: «haz una
-  // quinta linea en datosvideo para las posiciones, elimina po:», «quita del display de datos video tb fi:», «tb gr:
-  // st:», «tb su:», «quita el id y el subject es redundante ya esta en la linea seleccionada»; antes, id:pareja / su: /
-  // gr: st: / fi: po:). Un campo vacío no sale; si la línea se queda sin nada, queda en blanco. Lo largo se corta con
-  // "…" (CSS); entera, en el title
+
   const lleno=x=>String(x??'').trim()!=='';
   const juntos=(...c)=>c.filter(lleno).join(' ');
   const p=lleno(pareja) ? String(pareja) : '', y=p.indexOf(' y ');
@@ -664,22 +614,17 @@ function carga(b){
   $('pausa').checked=false;
   $('velo').checked=false;
   $('voz').checked=false;
-  // el tramo: en datos.js los tiempos son texto ("000", "999")
+
   section={start:Number(v[colt1])||0, end:Number(v[colt2])};
   cargaVideoLocal(v[colUrl]);
 }
 
-// cada 100 ms: al pasar del final del tramo, vuelta al principio (en LOOP), y el slider al día
 function loopTimer(){
   if (bucle.checked && video.currentTime>section.end) video.currentTime=section.start;
   actualizaSlider();
 }
 
-// copia en memoria (blob) de los últimos videos: con el video entero ya
-// descargado, mover el slider no espera a la red y es fluido. Mientras se
-// descarga se ve el video directo; al terminar se cambia por la copia en el
-// mismo punto. En file:// fetch falla: se queda el directo.
-var cacheVideos=new Map(); // url -> blob url
+var cacheVideos=new Map();
 var MAXCACHE=6;
 function cacheVideo(vid){
   if (cacheVideos.has(vid)) return Promise.resolve(cacheVideos.get(vid));
@@ -689,7 +634,7 @@ function cacheVideo(vid){
   }).then(function(bl){
     var u=URL.createObjectURL(bl);
     cacheVideos.set(vid,u);
-    if (cacheVideos.size>MAXCACHE){ // fuera el más antiguo
+    if (cacheVideos.size>MAXCACHE){
       var k=cacheVideos.keys().next().value;
       URL.revokeObjectURL(cacheVideos.get(k));
       cacheVideos.delete(k);
@@ -698,13 +643,13 @@ function cacheVideo(vid){
   });
 }
 
-var videoActual=''; // url del video cargado (no la del blob)
+var videoActual='';
 function cargaVideoLocal(vid){
   videoActual=vid;
   video.src=cacheVideos.get(vid)||vid;
   if (!cacheVideos.has(vid)){
     cacheVideo(vid).then(function(u){
-      if (videoActual!=vid) return; // ya se ha cambiado de video
+      if (videoActual!=vid) return;
       var t=video.currentTime, parado=video.paused;
       video.src=u;
       video.currentTime=t;
@@ -712,7 +657,7 @@ function cargaVideoLocal(vid){
       if (!parado) video.play();
     }).catch(function(){});
   }
-  video.controls=false; // sin los controles del navegador: los de la página
+  video.controls=false;
   video.currentTime=section.start;
   video.loop=true;
   video.muted=true;
@@ -720,14 +665,12 @@ function cargaVideoLocal(vid){
   video.play();
 }
 
-// tramo del clip: [inicio, fin] en segundos, recortado a la duración real
 function tramo(){
   var ini=section.start, fin=section.end;
   if (!(fin>ini) || fin>video.duration) fin=video.duration;
   return {ini: ini, fin: fin};
 }
 
-// mover el slider según la posición del video (salvo si se está arrastrando)
 var arrastrando=false;
 function actualizaSlider(){
   if (arrastrando) return;
@@ -737,10 +680,6 @@ function actualizaSlider(){
   slider.value=Math.max(0,Math.min(1000,v));
 }
 
-// mover el video según el slider. Mientras se arrastra: un seek cada vez (el
-// siguiente al terminar el anterior, con la última posición del dedo) y
-// fastSeek (al fotograma clave más cercano) si el navegador lo tiene; al
-// soltar, el punto exacto y sigue si no estaba parado
 var seekPendiente=null, seguiaAntes=false;
 function posSlider(){
   var t=tramo();
@@ -784,19 +723,10 @@ function preparaSlider(){
   });
 }
 
-// los marcadores (el usuario, 2026-11-14: «tt/ haz que lea el json para tener los marcadores, visualiza los marcadores
-// en los videos que los tengan», «haz clikables tb los marcadores para mover el cursor del video»): de marcas.js, aquí
-// al lado (2026-11-19, el usuario: «podemos salvar solo los marcadores en un js?», «adapta tp/ y tt/ para marcas.js»,
-// «marcas.js se puede editar separadamente para poner manualmente las marcas?»): MARCAS, los de tangopos (los tiempos de
-// las parejas de la secuencia que se llama como el video; los escribe tp al hacer EXPORT, POST /proyect del servidor
-// común, y SIS/publicar/run.sh al publicar), y MARCAS_MANUAL, los puestos a mano arriba del fichero: se suman. Igual en
-// local (file://, sin servidor) y en la publicada. Se vuelve a cargar al volver a la pestaña (por si hay un EXPORT
-// nuevo). Cada uno, un triángulo abajo del slider, en su punto del tramo (los de fuera del tramo, no); al pulsarlo, el
-// video se para (STOP) en ese punto
-let marcas=new Map();   // el id del video (en mayúsculas) -> sus tiempos (segundos)
+let marcas=new Map();
 function leeMarcas(){
   const s=document.createElement('script');
-  s.src='marcas.js?'+Date.now();   // sin caché: el de ahora
+  s.src='marcas.js?'+Date.now();
   s.onload=()=>{
     const m=new Map();
     for (const o of [typeof MARCAS!=='undefined' && MARCAS, typeof MARCAS_MANUAL!=='undefined' && MARCAS_MANUAL])
@@ -808,7 +738,7 @@ function leeMarcas(){
     pintaMarcas();
     s.remove();
   };
-  s.onerror=()=>s.remove();   // sin marcas.js: sin marcadores
+  s.onerror=()=>s.remove();
   document.head.appendChild(s);
 }
 function pintaMarcas(){
@@ -817,7 +747,7 @@ function pintaMarcas(){
   if (videoCargado===undefined) return;
   const ts=marcas.get(String(videos[videoCargado][colId]).toUpperCase()), t=tramo();
   if (!ts || !(t.fin>t.ini)) return;
-  const P=10;   // la mitad del botón del slider (20 px, cuadrado): su centro va de P a su ancho menos P
+  const P=10;
   for (const s of ts){
     if (s<t.ini || s>t.fin) continue;
     const d=caja.appendChild(document.createElement('div'));
@@ -831,7 +761,7 @@ function preparaMarcas(){
     const d=e.target.closest('.marca');
     if (!d) return;
     e.preventDefault();
-    // STOP y el cursor al marcador (el usuario: «click cursor, stop y cursor al marcador»; antes seguía como estaba)
+
     $('pausa').checked=true;
     video.pause();
     video.currentTime=Number(d.dataset.t);
@@ -843,7 +773,6 @@ function preparaMarcas(){
   leeMarcas();
 }
 
-// los selectores: la búsqueda arriba, y una fila por selector (label + select)
 function madeSelectores(){
   var pel=$('selectores');
   var elBusq = document.createElement('div');
@@ -854,7 +783,7 @@ function madeSelectores(){
   inp.id = 'busqueda';
   inp.setAttribute('autocomplete','off');
   inp.setAttribute('aria-label','search');
-  var lupa = document.createElement('span'); // la lupa en vez del placeholder
+  var lupa = document.createElement('span');
   lupa.id = 'busqueda-lupa';
   lupa.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>';
   inp.addEventListener('input', function(){
@@ -872,7 +801,7 @@ function madeSelectores(){
   for (let j=0;j<nSel.length;j++){
     let el1=document.createElement('div');
     el1.className='selin';
-    el1.id='D'+j;   // la fila del selector (en pantalla estrecha sin D3 position y D4 state; en un móvil, esMovil, sin D3)
+    el1.id='D'+j;
     pel.appendChild(el1);
     if (j<5){
       let el2=document.createElement('label');
@@ -884,7 +813,7 @@ function madeSelectores(){
     el3.id='S'+j;
     el1.appendChild(el3);
   }
-  // líneas de la lista de clips: en pantalla estrecha, 8 más
+
   const lineas=()=>{ $('S'+selVideo).size = estrecha.matches ? 18 : 10; };
   lineas();
   if (estrecha.addEventListener) estrecha.addEventListener('change', lineas); else estrecha.addListener(lineas);
@@ -897,12 +826,12 @@ function b(n){
 function inicio(){
   video=$('player2'); bucle=$('bucle'); slider=$('posicion');
   $('irselectores').onclick=()=>$('cont1').scrollIntoView({behavior:'smooth'});
-  // la estrella de pasos
+
   const cr='<br/>';
   $('leyenda').innerHTML=b(11)+'1'+b(9)+'2'+cr+b(5)+'open 7'+b(3)+'5o0c6'+b(3)+'8 close'+cr+b(11)+'3'+b(9)+'4'+cr;
   madeDatos();
   madeSelectores();
-  // eventos
+
   $('imprimir').addEventListener('click',evtImprimir);
   $('velo').addEventListener('change',cambioVelo);
   $('pausa').addEventListener('change',cambioPausa);
@@ -910,24 +839,20 @@ function inicio(){
   preparaSlider();
   preparaMarcas();
   video.addEventListener('click',()=>$('pausa').click());
-  // los filtros: sus opciones; al cambiar uno, fuera la búsqueda y la lista según los filtros
+
   for (let i=0;i<5;i++){
     creaSelector(i);
     $('S'+i).addEventListener('change',()=>{ limpiaBusqueda(); cambio0(); });
   }
-  // la lista de clips: entera; al elegir uno, se carga
+
   cambio0();
   $('S'+selVideo).addEventListener('change',cambio);
   $('S'+selVideo).addEventListener('click',cambio);
   nombresPareja($('S0'));
-  carga(0);   // el primer video de la lista
-  setInterval(loopTimer,100);   // un único temporizador para el bucle y el slider
+  carga(0);
+  setInterval(loopTimer,100);
 }
 
-// el selector de parejas (S0): desplegado, el nombre completo de cada una (completo); cerrado, la elegida
-// solo con los nombres de pila (pila). Un select muestra el mismo texto abierto y cerrado: se cambia al
-// abrirlo (focus, mousedown, touchstart) y al elegir o salir (change, blur). El código va delante siempre
-// (el filtro couple lo compara con split(' ')[0])
 function nombresPareja(sel){
   const texto = (o, f) => { const k = o.text.split(' ')[0]; return parejasMapa.has(k) ? k + ' ' + f(parejasMapa.get(k)) : o.text; };
   const largos = () => { for (const o of sel.options) o.text = texto(o, completo); };
@@ -937,7 +862,6 @@ function nombresPareja(sel){
 }
 
 window.onload=inicio;
-
 </script>
 
 </head>
@@ -947,27 +871,25 @@ window.onload=inicio;
 <div id='cont1'>
 <div id='controles'>
 
-
 		<div id='titulo'>TangoTry <a href='https://www.facebook.com/profile.php?id=100093497583670' target='_blank' rel='noopener'>by KoKoTango</a></div>
 		<div id='selectores'></div>
-		<div id='datosvideo'></div>  
+		<div id='datosvideo'></div>
 </div>
-	
-<!-- enlaces, click to print y leyenda: fijos abajo del panel -->
+
 <div id='abajo'>
   	<div id='pie'>
   	      [<a target='_blank' href='https://tangopasionradio.com/'>tangopasion radio</a>][<a target='_blank' href='https://www.youtube.com/playlist?list=PLWDxvk52aZtNhYVrdlJtuxpYARuJZIKVc'>solos</a>][<a target='_blank' href='https://www.youtube.com/watch?v=w7NI04R4cGU&list=PLWDxvk52aZtPVNj5m38CD1wbCnNbAhpd3'>cantores</a>][<a target='_blank' href='https://www.youtube.com/watch?v=jGM2Ah0tShs&list=PLWDxvk52aZtOqk1MT9Oy62G6o00a6clSG'>tandas</a>][<a target='_blank' href='https://www.youtube.com/watch?v=qdRXB1_5rVE&list=PLWDxvk52aZtPw0BSroC3EC6h5Mle2iCeb'>orquestas</a>][<a href='https://www.youtube.com/@overjazzrecords/playlists' target='_blank'>overjazz</a>]
-  	</div>	
-		<div id='imprimir'>! click to print selection !</div>  
-		<div id='salidaimprimir'></div>  
-  	<div id='leyenda'></div> 
+  	</div>
+		<div id='imprimir'>! click to print selection !</div>
+		<div id='salidaimprimir'></div>
+  	<div id='leyenda'></div>
 </div>
 
 </div>
- 
+
    <div id='cont2'>
      <div id='irselectores' class='barra-movil'>&#9650; SELECTORS &#9650;</div>
-     <!-- de arriba abajo: video, slider (cursor) y botones -->
+
      <video id='player2' playsinline disablepictureinpicture></video>
      <div id='barra-slider'>
        <input type='range' id='posicion' min='0' max='1000' value='0'>
@@ -999,8 +921,6 @@ window.onload=inicio;
         </label>
      </div>
    </div>
-
- 
 
 </div>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab7133f2417a42ba9cbfb4919d7d41cd"}'></script>

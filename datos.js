@@ -1,4 +1,3 @@
-/* couple parejas */
 var listaParejas= {
 "AC": "agustina.piaggio y carlos.espinoza",
 "AD": "aldana.silveyra y diego.ortega",
@@ -92,11 +91,10 @@ var listaParejas= {
 "YE": "yanina.muzyka y emmanuel.casal",
 }
 
-/* subject figuras en general */
 var etiquetas= [
-"1x2pasos", // un paso leader dos del follower
+"1x2pasos",
 "alteracion",
-"amago", // dos pasos leader uno del follower
+"amago",
 "americana",
 "asimetrico",
 "bailan",
@@ -108,11 +106,11 @@ var etiquetas= [
 "cambioFrente",
 "caminata",
 "cierre(I)",
-"cinco", // cruce en cinco
+"cinco",
 "clase",
 "colgada",
 "cortado",
-"cruce", // en general adelante,atras,laterales
+"cruce",
 "enganche",
 "enrosque",
 "escena",
@@ -121,10 +119,10 @@ var etiquetas= [
 "ganchoAtras(T)",
 "giro",
 "inicio",
-"juntos", // rectos cuatro pies juntos
+"juntos",
 "lapiz",
 "milonga",
-"milonguero", // giro milonguero
+"milonguero",
 "musica",
 "neo",
 "ocho",
@@ -155,111 +153,28 @@ var etiquetas= [
 "vuelta",
 ];
 
-/* state estados: en videos solo va el código #x; el texto de cada uno, aquí, en la
-   posición x (el selector state enseña #x-texto) */
 var listaEstados= [
-"ready",  // #0
-"review", // #1
-"new",    // #2
-"next",   // #3
-"rest",   // #4
-"old",    // #5
+"ready",
+"review",
+"new",
+"next",
+"rest",
+"old",
 ];
-/*
 
-ANOTACION DE POSICIONES: *Axy+ZT-
-
-uso: anotamos las posiciones mas significativas para enlazarlas con otras figuras
-
-- separador de movimientos
-+ separador opcional figuras etiqueta independiente
-* etiqueta para grupo de figuras desde una posicion
-
-Q0: dimensiones
-cadera=20cm
-pie=20cm
-1 cuadricula=10cm
-
-Q1: foot positions
-0 rest
-1 cross
-2 forward
-3 side
-4 back
-5 cross-back
-
-P0: posiciones relativas de un pie respecto al extremo de la cadera
-a:lado abierto c:lado cerrado
-q=0.5 r=1 , s=2 , t=3
-a0(0,0)  c0(0,0)   reposo 
-a1(s,r)  c1(-s,r)  cruzado-delante
-a2(q,t)  c2(q,t)   delante
-a3(-s,0) c3(s,0)   lateral-abierto
-a4(q,-t) c4(q,-t)  atras
-a5(s,-r) c5(-s,-r) cruzado-atras
-
-P1: posiciones de los dos pies (pie libre,pie peso) de las combinaciones de P0
-1 (a2,c4) FO-BC, front open - back close
-2 (c2,a4) FC-BO, cerrado delante - abierto atras
-3 (a4,c2) BO-FC, abierto atras - cerrado delante
-4 (c4,a2) BC-FO, cerrado atras - abierto delante
-5 (a1,c1) cross 5, cruzados en cinco
-6 (a7,c5) cross 6,  curzados alreves que en cinco
-7 (a3,c0) side open , apertura lateral lado abierto
-8 (c3,a0) side close , apertura lateral lado cerrado 
-0 (a0,c0) zero open, pies juntos abierto libre
-9 (c0,a0) zero close, pies juntos cerrado libre
-
-P2: posicion relativa del centro de la cadera del follower respecto leader x,y
-y angulo absoluto de caderas del leader y follower al,af => (x,y,al,af)
-s=1 , t=2 , r=3 , a=180 , b=90 , c=270
-a (t,s,0,a)   side open, carril lado abierto + cruzado lado cerrado + caderas enfrente lado mujer en lado abierto
-b (0,s,0,a)   side center, carril central
-c (-t,s,0,a)  side close, carril lado cerrado + cruzado lado abierto + caderas enfrente mujer en lado abierto
-g (s,r,0,a)   break close, romper lado cerrado 
-h (-s,r,0,a)  break open, romper lado abierto
-j (-r,0,0,0)  back open, doy espalda al follower y esta en lado abierto
-k (r,0,0,0)   back close, doy espalda al follower y esta en lado cerrado
-l (r,0,0,0)   line close, caderas en linea tocan en lado cerrado
-m (-r,0,0,0)  line open, caderas en linea tocan en lado abierto
-p (0,t,0,b)   T M open , caderas en T hombro dentro es abierto mujer 
-q (0,t,0,c)   T M close, caderas en T hombro dentro es cerrado mujer 
-r (0,t,90,a)  T H open, caderas en T hombro dentro es abierto hombre
-s (0,t,270,a) T H close, caderas en T hombro dentro es cerrado hombre 
-
-* redundantes se eliminan , tenerlo en cuenta para conversion de v1 a v2
-nota: d=>c , e=>a , l=>c , m=>a
-
-* ejemplos:
-a13 a24 caminata paralelo carril lado abierto
-b13 b24 caminata paralelo carril central
-c13 c14 caminata paralelo carril lado cerrado
-d24 d13 caminata cruzada lado abierto 
-e41 e23 caminata cruzada lado cerrado
-
-formato: xAYBZC xYZ must , ABC optional from etiquetas ()
-
-*/
-
-/* group grupos: en videos solo va el código #x; el texto de cada uno, aquí, en la
-   posición x (el selector group enseña #x-texto) */
 var listaGrupos= [
-"easy", // #0
-"hard", // #1
+"easy",
+"hard",
 ];
-
-/*
-position:
-ver @todo
-*/
-
-/*
-enrosques notacion por pasos :
-RA008 b17+HS-p04+HP-b27+HB
-XX105 b17-p04+HP-b27+HB
-*/
 
 var videos= [
+["AS000","000","999","#2","","","","./M/AS000.mp4"],
+["AS001","000","999","#2","","","","./M/AS001.mp4"],
+["AS002","000","999","#2","","","","./M/AS002.mp4"],
+["AS003","000","999","#2","","","","./M/AS003.mp4"],
+["AS004","000","999","#2","","","","./M/AS004.mp4"],
+["AS005","000","999","#2","","","","./M/AS005.mp4"],
+["AS006","000","999","#2","","","","./M/AS006.mp4"],
 ["CD000","000","999","#2","","","","./M/CD000.mp4"],
 ["CD001","000","999","#2","","","","./M/CD001.mp4"],
 ["CD011","000","999","#2","","","","./M/CD011.mp4"],
