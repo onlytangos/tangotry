@@ -93,7 +93,7 @@ body{
   font-size: 18px;
 }
 *{
-   font-family: "Courier New", monospace;
+   font-family: "DejaVu Sans Mono", monospace;
 }
 div {
   scrollbar-color: var(--bg) var(--bg2);
@@ -238,7 +238,6 @@ html, body {
   color: white;
   font-size: var(--fuenteG);
   line-height: 1.25;
-  height: calc(5 * 1.25em + 6px);
   overflow: hidden;
 }
 
@@ -259,6 +258,15 @@ html, body {
 #imprimir{
 	margin-top: 6px;
 	cursor:pointer;
+}
+#caja{
+  width:332px;
+  margin:6px auto 0;
+  border:1px solid var(--bg3);
+}
+#caja #imprimir, #caja #salidaimprimir{
+  border:none;
+  width:100%;
 }
 #pie{
   font-size:var(--fuenteP);
@@ -468,10 +476,18 @@ html.movil #D3 {
     display: none !important;
   }
 
-  #datosvideo, #imprimir, #salidaimprimir, #pie, #leyenda {
+  #datosvideo, #caja, #imprimir, #salidaimprimir, #pie, #leyenda {
     display: none !important;
   }
 
+}
+/* controles bajo el video, al ancho de un video vertical como CJ050 (304x540) */
+@media (min-width: 601px) {
+  #barra-slider, #contenedor-botones {
+    width: calc((100dvh - 92px) * 304 / 540);
+    max-width: 100%;
+    align-self: center;
+  }
 }
 </style>
 
@@ -599,17 +615,15 @@ function evtImprimir(){
 function carga(b){
   videoCargado=b;
   const v=videos[b];
-  const fichero=v[colUrl].split('/').pop();
   const pareja=completo(parejasMapa.get(v[colAutor]));
 
   const lleno=x=>String(x??'').trim()!=='';
-  const juntos=(...c)=>c.filter(lleno).join(' ');
   const p=lleno(pareja) ? String(pareja) : '', y=p.indexOf(' y ');
   $('datosvideo').innerHTML=[y<0 ? p : p.slice(0,y), y<0 ? '' : p.slice(y+3),
-     juntos(lleno(v[colGrupo]) ? textoGrupo(v[colGrupo]) : '',lleno(v[colEstado]) ? textoEstado(v[colEstado]) : ''),
-     fichero,
+     lleno(v[colEstado]) ? 'state: '+textoEstado(v[colEstado]) : '',
+     lleno(v[colGrupo]) ? 'group: '+textoGrupo(v[colGrupo]) : '',
      lleno(v[colPosicion]) ? v[colPosicion] : '']
-    .map(l=>'<span class="dvlinea" title="'+l.replace(/"/g,'&quot;')+'">'+l+'</span>').join('');
+    .filter(lleno).map(l=>'<span class="dvlinea" title="'+l.replace(/"/g,'&quot;')+'">'+l+'</span>').join('');
   bucle.checked=true;
   $('pausa').checked=false;
   $('velo').checked=false;
@@ -877,11 +891,13 @@ window.onload=inicio;
 </div>
 
 <div id='abajo'>
+  	<div id='caja'>
   	<div id='pie'>
   	      [<a target='_blank' href='https://tangopasionradio.com/'>tangopasion radio</a>][<a target='_blank' href='https://www.youtube.com/playlist?list=PLWDxvk52aZtNhYVrdlJtuxpYARuJZIKVc'>solos</a>][<a target='_blank' href='https://www.youtube.com/watch?v=w7NI04R4cGU&list=PLWDxvk52aZtPVNj5m38CD1wbCnNbAhpd3'>cantores</a>][<a target='_blank' href='https://www.youtube.com/watch?v=jGM2Ah0tShs&list=PLWDxvk52aZtOqk1MT9Oy62G6o00a6clSG'>tandas</a>][<a target='_blank' href='https://www.youtube.com/watch?v=qdRXB1_5rVE&list=PLWDxvk52aZtPw0BSroC3EC6h5Mle2iCeb'>orquestas</a>][<a href='https://www.youtube.com/@overjazzrecords/playlists' target='_blank'>overjazz</a>]
   	</div>
 		<div id='imprimir'>! click to print selection !</div>
 		<div id='salidaimprimir'></div>
+		</div>
   	<div id='leyenda'></div>
 </div>
 

@@ -39,6 +39,7 @@ var listaParejas= {
 "LC": "leandro.capparelli",
 "LG": "lorena.tarantino y gianpiero.galdi",
 "LM": "lulu mariano",
+"LK": "leandro makiko",
 "LR": "lily.cheng y raymond.chu",
 "LS": "luis.squicciarini",
 "LU": "luu quynh",
@@ -168,6 +169,9 @@ var listaGrupos= [
 ];
 
 var videos= [
+["LK031","000","999","#2","","","","./M/LK031.mp4"],
+["LK021","000","999","#2","","","","./M/LK021.mp4"],
+["LK011","000","999","#2","","","","./M/LK011.mp4"],
 ["AS000","000","999","#2","","","","./M/AS000.mp4"],
 ["AS001","000","999","#2","","","","./M/AS001.mp4"],
 ["AS002","000","999","#2","","","","./M/AS002.mp4"],
@@ -1142,7 +1146,7 @@ var videos= [
 ["XX055","000","999","#3","musica","","","./M/XX055.mp4"],
 ["XX056","000","999","#3","","","","./M/XX056.mp4"],
 ["XX057","000","999","#3","","","","./M/XX057.mp4"],
-["EZ001","000","999","#1","amago.sacada.giro","*c24-q72-*p21-b28-l22-b67-a14","","./M/XX058.mp4"],
+["EZ001","000","999","#1","amago.sacada.giro","*c24-q72-*p21-b28-l22-b67-a14","","./M/EZ001.mp4"],
 ["XX059","000","999","#3","bailan","*p21-b18","","./M/XX059.mp4"],
 ["XX060","000","999","#3","escena","","","./M/XX060.mp4"],
 ["XX061","000","038","#3","clase.barrida.enrosque.gancho","","","./M/XX061.mp4"],
